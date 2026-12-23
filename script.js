@@ -101,12 +101,19 @@ const STREAM_CONFIG = {
     honkCountEl.textContent = honks;
     localStorage.setItem("goose_honks", String(honks));
     playHonk();
+
+    if (honks === 10 || honks === 50 || honks === 100) {
+      showToast(`🏆 COOL SITE OF THE DAY!! ${honks} MEOWS UNLOCKED!! 🐱🎄`);
+      spawnEmojiRain();
+    }
   });
 
   // --- 3. Chiptune Jingle Bells MIDI Player ---
   const midiBtn = document.getElementById("midi-toggle");
+  const midiLabel = document.querySelector(".midi-label");
   let midiTimer = null;
   let noteIndex = 0;
+  let midiMode = "normal"; // "normal" | "turbo" | "meow"
 
   // [frequencyHz, durationMs]
   const jingleBells = [
@@ -121,13 +128,25 @@ const STREAM_CONFIG = {
   function stepMidi() {
     const ctx = getAudioCtx();
     if (!ctx) return;
-    const [freq, dur] = jingleBells[noteIndex];
+    const [freq, baseDur] = jingleBells[noteIndex];
+    const dur = midiMode === "turbo" ? Math.round(baseDur * 0.5) : baseDur;
+    const gap = midiMode === "turbo" ? 15 : 30;
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    osc.type = "square";
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.06, now);
+
+    if (midiMode === "meow") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq * 0.85, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + (dur / 1000) * 0.35);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.9, now + dur / 1000);
+      gain.gain.setValueAtTime(0.11, now);
+    } else {
+      osc.type = "square";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.06, now);
+    }
+
     gain.gain.exponentialRampToValueAtTime(0.001, now + dur / 1000);
     osc.connect(gain);
     gain.connect(ctx.destination);
@@ -135,7 +154,15 @@ const STREAM_CONFIG = {
     osc.stop(now + dur / 1000);
 
     noteIndex = (noteIndex + 1) % jingleBells.length;
-    midiTimer = setTimeout(stepMidi, dur + 30);
+    midiTimer = setTimeout(stepMidi, dur + gap);
+  }
+
+  function startMidi() {
+    const ctx = getAudioCtx();
+    if (ctx && ctx.state === "suspended") ctx.resume();
+    noteIndex = 0;
+    midiBtn.textContent = "■ STOP MIDI";
+    stepMidi();
   }
 
   midiBtn.addEventListener("click", () => {
@@ -144,13 +171,31 @@ const STREAM_CONFIG = {
       midiTimer = null;
       midiBtn.textContent = "▶ PLAY MIDI";
     } else {
-      const ctx = getAudioCtx();
-      if (ctx && ctx.state === "suspended") ctx.resume();
-      noteIndex = 0;
-      midiBtn.textContent = "■ STOP MIDI";
-      stepMidi();
+      startMidi();
     }
   });
+
+  if (midiLabel) {
+    midiLabel.title = "Click for secret MIDI remixes!";
+    midiLabel.addEventListener("click", () => {
+      if (midiMode === "normal") {
+        midiMode = "turbo";
+        midiLabel.innerHTML = "⚡ BGM: <code>JINGLE_BELLS_2X.MID</code>";
+        showToast("⚡ TURBO MIDI 2X SPEED ACTIVATED!!");
+      } else if (midiMode === "turbo") {
+        midiMode = "meow";
+        midiLabel.innerHTML = "🐱 BGM: <code>MEOW_CHOIR.MID</code>";
+        showToast("🐱 8-BIT MEOW CHOIR REMIX ACTIVATED!!");
+      } else {
+        midiMode = "normal";
+        midiLabel.innerHTML = "🎵 BGM: <code>JINGLE_BELLS.MID</code>";
+        showToast("🎵 Back to classic JINGLE_BELLS.MID");
+      }
+      if (!midiTimer) {
+        startMidi();
+      }
+    });
+  }
 
   // --- 4. Retro Hit Counter ---
   const hitCounterEl = document.getElementById("hit-counter");
@@ -167,6 +212,118 @@ const STREAM_CONFIG = {
     toast.textContent = text;
     document.body.appendChild(toast);
     setTimeout(() => toast.remove(), 4000);
+  }
+
+  function spawnEmojiRain() {
+    const icons = ["🐱", "🎄", "🐾", "🎁"];
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement("span");
+      el.className = "emoji-rain";
+      el.textContent = icons[i % icons.length];
+      el.style.left = Math.random() * 96 + "vw";
+      el.style.animationDelay = (Math.random() * 0.9).toFixed(2) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+  }
+
+  function playDialUpModem() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+
+    // Classic 56k carrier warble + handshake static burst
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(1200, now);
+    osc.frequency.setValueAtTime(2400, now + 0.12);
+    osc.frequency.setValueAtTime(980, now + 0.24);
+    osc.frequency.setValueAtTime(2100, now + 0.36);
+    osc.frequency.setValueAtTime(1650, now + 0.48);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.73);
+
+    const bufferSize = Math.floor(ctx.sampleRate * 0.35);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * 0.4;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.05, now + 0.55);
+    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+    noise.connect(noiseGain);
+    noiseGain.connect(ctx.destination);
+    noise.start(now + 0.55);
+  }
+
+  function playHammerClang() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(95, now + 0.14);
+    gain.gain.setValueAtTime(0.16, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.17);
+  }
+
+  function spawnHammerSparks() {
+    const glyphs = ["💥", "✨", "⚡", "★"];
+    for (let i = 0; i < 8; i++) {
+      const spark = document.createElement("span");
+      spark.className = "impact-spark";
+      spark.textContent = glyphs[i % glyphs.length];
+      const angle = (Math.PI * 2 * i) / 8;
+      const dist = 60 + Math.random() * 55;
+      spark.style.setProperty("--dx", Math.round(Math.cos(angle) * dist) + "px");
+      spark.style.setProperty("--dy", Math.round(Math.sin(angle) * dist) + "px");
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 750);
+    }
+  }
+
+  function triggerHammerHit() {
+    const hammer = document.createElement("div");
+    hammer.className = "hammer-strike";
+    hammer.innerHTML = `
+      <svg viewBox="0 0 64 64" width="130" height="130" aria-hidden="true">
+        <rect x="30" y="26" width="8" height="34" rx="2" fill="#c68642" stroke="#000" stroke-width="2.5"/>
+        <rect x="12" y="10" width="40" height="16" rx="3" fill="#b0b8c4" stroke="#000" stroke-width="2.5"/>
+        <rect x="12" y="10" width="40" height="5" fill="#e6ecf5"/>
+        <rect x="8" y="12" width="6" height="12" rx="1" fill="#7c8594" stroke="#000" stroke-width="2"/>
+      </svg>`;
+    document.body.appendChild(hammer);
+
+    const frame = document.querySelector(".page-frame");
+    const doImpact = () => {
+      playHammerClang();
+      spawnHammerSparks();
+      if (frame) {
+        frame.classList.remove("page-shake");
+        void frame.offsetWidth;
+        frame.classList.add("page-shake");
+      }
+    };
+
+    setTimeout(doImpact, 310);
+    setTimeout(doImpact, 670);
+    setTimeout(() => hammer.remove(), 1150);
   }
 
   // Easter Egg A: Click Santa Cat 5 times
@@ -236,4 +393,41 @@ const STREAM_CONFIG = {
       }
     }
   });
+
+  // Easter Egg D: Watermarked Sleigh ("License Expired")
+  const sleighWrap = document.getElementById("sleigh-wrap");
+  if (sleighWrap) {
+    sleighWrap.addEventListener("click", () => {
+      if (!sleighWrap.querySelector(".sleigh-watermark")) {
+        const mark = document.createElement("div");
+        mark.className = "sleigh-watermark";
+        mark.textContent = "PREVIEW — INSERT 47 CANDY CANES";
+        sleighWrap.appendChild(mark);
+      }
+      showToast("⚠️ STOCK PHOTO LICENSE EXPIRED: Insert 47 candy canes to remove watermarks!");
+    });
+  }
+
+  // Easter Egg E: Netscape Navigator 4.0 56k Dial-Up / Y2K Mode
+  const netscapeBadge = document.querySelector(".netscape-badge");
+  if (netscapeBadge) {
+    netscapeBadge.addEventListener("click", () => {
+      playDialUpModem();
+      document.body.classList.add("y2k-glitch", "page-shake");
+      showToast("📡 CONNECTING AT 56K... WARNING: Y2K BUG DETECTED (DEC 31, 1999)!");
+      setTimeout(() => {
+        document.body.classList.remove("y2k-glitch", "page-shake");
+      }, 1500);
+    });
+  }
+
+  // Easter Egg F: Clickable Under Construction Box
+  const constructionBox = document.querySelector(".construction-box");
+  if (constructionBox) {
+    constructionBox.addEventListener("click", () => {
+      document.body.classList.toggle("chaos-mode");
+      triggerHammerHit();
+      showToast("🚧 HAMMERING CODE... Added 14 more <blink> tags!!");
+    });
+  }
 })();
