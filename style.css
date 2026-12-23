@@ -1,0 +1,687 @@
+/* Classic 1990s GeoCities Christmas Stylesheet */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 8px 32px;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  color: #ffffff;
+  /* Tiled starry night sky echoing sleigh-with-characters.png */
+  background-color: #000044;
+  background-image:
+    radial-gradient(#ffff66 1px, transparent 1px),
+    radial-gradient(#ffffff 1.5px, transparent 1.5px),
+    radial-gradient(#99ccff 1px, transparent 1px);
+  background-size: 90px 90px, 140px 140px, 65px 65px;
+  background-position: 0 0, 35px 55px, 15px 25px;
+}
+
+a {
+  color: #00ffff;
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #ff99ff;
+}
+
+a:hover {
+  color: #ffff00;
+  background-color: #cc0000;
+}
+
+.center-text {
+  text-align: center;
+}
+
+/* Marquee bar */
+.marquee-bar {
+  background: #990000;
+  border-bottom: 3px ridge #ffff00;
+  color: #ffff00;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 4px 0;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px #000000;
+}
+
+/* Main centered table container */
+.page-frame {
+  width: 100%;
+  max-width: 960px;
+  margin: 16px auto;
+  background-color: #001155;
+  border: 6px ridge #ffcc00;
+  box-shadow: 8px 8px 0px #000000;
+}
+
+.header-cell {
+  background: linear-gradient(180deg, #003300 0%, #006600 50%, #003300 100%);
+  border: 4px groove #ff0000;
+  text-align: center;
+  padding: 16px;
+}
+
+.top-badges {
+  margin-bottom: 8px;
+}
+
+.retro-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  margin: 2px;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  font-weight: bold;
+  border: 2px outset #ffffff;
+}
+
+.badge-red {
+  background: #cc0000;
+  color: #ffff00;
+}
+
+.badge-green {
+  background: #008800;
+  color: #ffffff;
+}
+
+.badge-blue {
+  background: #0000cc;
+  color: #00ffff;
+}
+
+.wordart-title {
+  margin: 8px 0;
+  font-size: 32px;
+  line-height: 1.2;
+  color: #ffff00;
+  text-shadow: 3px 3px 0px #cc0000, 6px 6px 0px #000000;
+}
+
+.rainbow-text {
+  background: linear-gradient(90deg, #ff3333, #ffff00, #33ff33, #00ffff, #ff66ff, #ff3333);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow-shift 4s linear infinite;
+  text-shadow: none;
+  filter: drop-shadow(2px 2px 0px #000000);
+}
+
+@keyframes rainbow-shift {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #ffffff;
+  margin: 8px 0 12px;
+  text-shadow: 1px 1px #000000;
+}
+
+/* Blink animations */
+.blink {
+  animation: blinker 0.9s steps(2, start) infinite;
+}
+
+.blink-slow {
+  animation: blinker 1.6s steps(2, start) infinite;
+}
+
+@keyframes blinker {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* MIDI & FX bar */
+.midi-box {
+  display: inline-block;
+  background: #c0c0c0;
+  color: #000000;
+  border: 3px outset #ffffff;
+  padding: 5px 10px;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+}
+
+.midi-label {
+  margin-right: 8px;
+}
+
+/* Classic Win95 Button & Panel */
+.win95-btn {
+  background: #c0c0c0;
+  color: #000000;
+  border: 2px outset #ffffff;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.win95-btn:active {
+  border: 2px inset #ffffff;
+  transform: translate(1px, 1px);
+}
+
+.big-honk-btn {
+  background: #ffff00;
+  color: #cc0000;
+  font-size: 14px;
+  padding: 6px 12px;
+}
+
+.win95-panel {
+  background: #c0c0c0;
+  color: #000000;
+  border: 3px outset #ffffff;
+}
+
+.win95-titlebar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 6px;
+}
+
+.win95-body {
+  padding: 10px;
+  font-size: 14px;
+}
+
+.win95-body a {
+  color: #0000ee;
+}
+
+.win95-body a:visited {
+  color: #551a8b;
+}
+
+.win95-body a:hover {
+  color: #ffffff;
+  background: #000080;
+}
+
+/* Sidebar */
+.sidebar-cell {
+  background: #000066;
+  border: 3px groove #00ffff;
+  padding: 10px;
+}
+
+.retro-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.retro-nav li {
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #808080;
+  padding-bottom: 6px;
+}
+
+.new-tag {
+  display: inline-block;
+  background: #ff0000;
+  color: #ffff00;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 4px;
+  margin-right: 4px;
+  border: 1px solid #ffff00;
+}
+
+.mascot-img {
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+.bounce-hover:hover {
+  animation: goose-wobble 0.4s infinite alternate;
+}
+
+@keyframes goose-wobble {
+  from {
+    transform: rotate(-5deg) scale(1.03);
+  }
+
+  to {
+    transform: rotate(5deg) scale(1.03);
+  }
+}
+
+.comic-caption {
+  font-size: 13px;
+  margin: 6px 0 10px;
+}
+
+.construction-box {
+  background: #ffff00;
+  color: #000000;
+  border: 4px dashed #ff0000;
+  padding: 8px;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+.netscape-badge {
+  display: inline-block;
+  background: #000000;
+  color: #00ff00;
+  border: 2px ridge #c0c0c0;
+  padding: 6px 10px;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+}
+
+/* Main Column */
+.main-cell {
+  background: #000033;
+  border: 3px groove #ff00ff;
+  padding: 14px;
+}
+
+.hero-frame {
+  background: #000000;
+  border: 5px ridge #ffd700;
+  padding: 8px;
+}
+
+.hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 2px solid #ffffff;
+}
+
+.hero-caption {
+  margin-top: 6px;
+  color: #ffff00;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.rainbow-hr {
+  height: 6px;
+  border: 0;
+  margin: 18px 0;
+  background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet);
+}
+
+.section-heading {
+  text-align: center;
+  color: #00ff00;
+  font-size: 22px;
+  margin: 8px 0 12px;
+  text-shadow: 2px 2px #000000;
+}
+
+.intro-text {
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  background: #002266;
+  border: 2px dotted #00ffff;
+  padding: 10px;
+}
+
+/* Link Cards */
+.link-card {
+  border: 4px outset #ffffff;
+  vertical-align: top;
+}
+
+.card-twitch {
+  background: #2a0a4a;
+  border-color: #b366ff;
+}
+
+.card-paypal {
+  background: #3d2c00;
+  border-color: #ffd700;
+}
+
+.card-discord {
+  background: #0d1b4c;
+  border-color: #7289da;
+}
+
+.card-icon {
+  font-size: 32px;
+}
+
+.link-card h3 {
+  margin: 6px 0;
+  color: #ffff00;
+  font-size: 17px;
+}
+
+.link-card p {
+  font-size: 13px;
+  min-height: 44px;
+}
+
+.retro-cta {
+  display: inline-block;
+  padding: 8px 10px;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 13px;
+  text-decoration: none;
+  border: 3px outset #ffffff;
+  margin-bottom: 6px;
+}
+
+.cta-purple {
+  background: #9146ff;
+  color: #ffffff !important;
+}
+
+.cta-gold {
+  background: #ffd700;
+  color: #000000 !important;
+}
+
+.cta-blue {
+  background: #5865f2;
+  color: #ffffff !important;
+}
+
+.cta-red {
+  background: #ff0000;
+  color: #ffffff !important;
+}
+
+/* Stream Schedule & Charity Thermometer */
+.info-grid {
+  margin-bottom: 10px;
+}
+
+.info-box {
+  border: 4px ridge #00ff00;
+  background: #001a33;
+}
+
+.info-box h3 {
+  margin: 0 0 8px;
+  color: #ffff00;
+  font-size: 16px;
+  text-align: center;
+}
+
+.schedule-line {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.thermo-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.thermo-track {
+  width: 100%;
+  height: 24px;
+  background: #000000;
+  border: 3px inset #c0c0c0;
+  overflow: hidden;
+}
+
+.thermo-fill {
+  height: 100%;
+  min-width: 36px;
+  background: repeating-linear-gradient(-45deg,
+      #ff0000,
+      #ff0000 10px,
+      #ffffff 10px,
+      #ffffff 20px);
+  color: #000000;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: right;
+  padding-right: 6px;
+  text-shadow: 0 0 3px #ffffff, 0 0 3px #ffffff;
+}
+
+.thermo-note {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 12px;
+  color: #00ff99;
+}
+
+/* YouTube Retro TV Frame */
+.youtube-box {
+  background: #1a0033;
+  border: 4px groove #ff00ff;
+  padding: 12px;
+}
+
+/* Blue Light Sports Foundation (BLS) Charity Box */
+.charity-box {
+  background: #001f4d;
+  border: 4px ridge #66ccff;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.charity-box p {
+  margin: 0 0 10px;
+}
+
+.charity-box p:last-child {
+  margin-bottom: 0;
+}
+
+.tv-frame {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #222222;
+  border: 6px ridge #c0c0c0;
+  padding: 6px;
+}
+
+.yt-embed {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+
+.retro-cta:hover {
+  background: #ff0000 !important;
+  color: #ffff00 !important;
+}
+
+.url-preview {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  color: #cccccc;
+  word-break: break-all;
+}
+
+/* Crew Cards */
+.crew-card {
+  background: #003344;
+  border: 3px ridge #00ff99;
+}
+
+.crew-img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+.crew-card h4 {
+  margin: 4px 0;
+  color: #ffff00;
+  font-size: 16px;
+}
+
+.crew-card p {
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+/* Sleigh Specs */
+.sleigh-box {
+  background: #440000;
+  border: 4px groove #ff4444;
+  padding: 10px;
+}
+
+.sleigh-img {
+  width: 100%;
+  max-width: 280px;
+  border: 3px solid #ffffff;
+  background: #ffffff;
+}
+
+.specs-list {
+  font-size: 14px;
+  line-height: 1.6;
+  padding-left: 18px;
+}
+
+/* Footer */
+.footer-cell {
+  background: #000022;
+  border: 3px ridge #c0c0c0;
+  padding: 14px;
+}
+
+.hit-counter-wrap {
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.hit-counter {
+  display: inline-block;
+  background: #000000;
+  color: #00ff00;
+  border: 2px inset #808080;
+  padding: 2px 8px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.webring-box {
+  background: #1a0033;
+  border: 2px dashed #ff00ff;
+  padding: 8px;
+  margin: 8px auto;
+  max-width: 560px;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+}
+
+.footer-credits {
+  font-size: 12px;
+  color: #cccccc;
+  margin: 8px 0 0;
+}
+
+/* Falling Snowflakes */
+#snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: #ffffff;
+  user-select: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh);
+  }
+}
+
+/* Easter egg floating toast & Turbo Goose mode */
+.secret-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000000;
+  color: #ffff00;
+  border: 3px ridge #00ff00;
+  padding: 10px 16px;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  font-weight: bold;
+  z-index: 10000;
+  box-shadow: 4px 4px 0px #ff00ff;
+}
+
+.turbo-spin {
+  animation: turbo-goose 0.6s linear infinite !important;
+}
+
+@keyframes turbo-goose {
+  from { transform: rotate(0deg) scale(1.1); }
+  to { transform: rotate(360deg) scale(1.1); }
+}
+
+/* Responsive fallback for phones while keeping the 90s look on desktop */
+@media (max-width: 740px) {
+
+  .page-frame,
+  .page-frame>tbody,
+  .page-frame>tbody>tr,
+  .sidebar-cell,
+  .main-cell,
+  .info-grid,
+  .info-grid > tbody,
+  .info-grid > tbody > tr,
+  .info-box,
+  .links-table,
+  .links-table>tbody,
+  .links-table>tbody>tr,
+  .link-card,
+  .crew-table,
+  .crew-table>tbody,
+  .crew-table>tbody>tr,
+  .crew-card {
+    display: block;
+    width: 100% !important;
+  }
+
+  .wordart-title {
+    font-size: 24px;
+  }
+}

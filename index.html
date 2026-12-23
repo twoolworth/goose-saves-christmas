@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>~*~ CivilianGoose's Christmas Charity Stream!! ~*~</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Falling 90s DHTML Snowflakes container -->
+  <div id="snow-layer" aria-hidden="true"></div>
+
+  <!-- Top Scrolling Marquee -->
+  <div class="marquee-bar">
+    <marquee behavior="scroll" direction="left" scrollamount="6">
+      *** MERRY MEOW-MAS!! *** WELCOME TO CIVILIAN GOOSE'S CHARITY STREAM!! ***
+      LIVE AT 10:00 PM GMT ON CHRISTMAS DAY *** RAISING MONEY FOR BLUE LIGHT SPORTS FOUNDATION (BLS) ***
+      TWITCH.TV/CIVILIANGOOSE_ *** HONK HONK!! *** SHALA ZOO!! ***
+    </marquee>
+  </div>
+
+  <!-- Main 90s Centered Table Layout -->
+  <table class="page-frame" cellpadding="8" cellspacing="4" align="center">
+    <!-- HEADER BANNER -->
+    <tr>
+      <td colspan="2" class="header-cell">
+        <div class="top-badges">
+          <span class="retro-badge badge-red"><span class="blink">★ LIVE EVENT ★</span></span>
+          <span class="retro-badge badge-green">CHRISTMAS DAY STREAM</span>
+          <span class="retro-badge badge-blue">CHARITY FUNDRAISER</span>
+        </div>
+
+        <h1 class="wordart-title">
+          ~*~ CivilianGoose's ~*~<br />
+          <span class="rainbow-text">CHRISTMAS CHARITY STREAM!!</span>
+        </h1>
+
+        <p class="subtitle">
+          <span class="blink-slow">🎄</span>
+          <b>MERRY MEOW-MAS!!</b> Raising money for the <b>Blue Light Sports Foundation (BLS)</b>!
+          <span class="blink-slow">🎄</span>
+        </p>
+
+        <!-- Retro MIDI Player Widget (Web Audio Chiptune Jingle Bells) -->
+        <div class="midi-box">
+          <span class="midi-label">🎵 BGM: <code>JINGLE_BELLS.MID</code></span>
+          <button id="midi-toggle" class="win95-btn" type="button">▶ PLAY MIDI</button>
+          <button id="snow-toggle" class="win95-btn" type="button">❄ SNOW: ON</button>
+        </div>
+      </td>
+    </tr>
+
+    <!-- LEFT SIDEBAR + MAIN CONTENT -->
+    <tr valign="top">
+      <!-- LEFT NAVIGATION COLUMN -->
+      <td class="sidebar-cell" width="230">
+        <div class="win95-panel">
+          <div class="win95-titlebar">📌 QUICK LINKS</div>
+          <div class="win95-body">
+            <ul class="retro-nav">
+              <li>
+                <span class="new-tag">LIVE!</span>
+                <a href="https://www.twitch.tv/civiliangoose_" target="_blank" rel="noopener noreferrer">
+                  📺 Watch on Twitch!
+                </a>
+              </li>
+              <li>
+                <span class="new-tag">HOT!</span>
+                <a id="paypal-link" href="https://streamelements.com/civiliangoose_/tip" target="_blank" rel="noopener noreferrer">
+                  💸 Donate via PayPal!
+                </a>
+              </li>
+              <li>
+                <span class="new-tag">CHAT!</span>
+                <a href="https://discord.gg/rgDcK85wBP" target="_blank" rel="noopener noreferrer">
+                  💬 Join the Discord!
+                </a>
+              </li>
+              <li>
+                <span class="new-tag">WATCH!</span>
+                <a href="https://www.youtube.com/watch?v=Qo5Qn4U0fwk" target="_blank" rel="noopener noreferrer">
+                  🎬 YouTube Video!
+                </a>
+              </li>
+              <li><a href="#stream-info">⏰ Stream Time &amp; Goal</a></li>
+              <li><a href="#about-bls">💙 About BLS Charity</a></li>
+              <li><a href="#stream-art">🎨 Stream Artwork</a></li>
+              <li><a href="#meet-the-crew">🎅 Meet the Crew</a></li>
+              <li><a href="#the-sleigh">🛷 The Official Sleigh</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <br />
+
+        <!-- Santa Goose Sidebar Mascot -->
+        <div class="win95-panel center-text">
+          <div class="win95-titlebar">🦆 HOST</div>
+          <div class="win95-body">
+            <img
+              src="Assets/full-santa-goose.png"
+              alt="Santa Goose"
+              class="mascot-img bounce-hover"
+            />
+            <p class="comic-caption">
+              <b>Santa Goose</b><br />
+              <i>"HONK! Thanks for stopping by!"</i>
+            </p>
+            <button id="honk-btn" class="win95-btn big-honk-btn" type="button">
+              📢 HONK!! (<span id="honk-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <br />
+
+        <!-- Classic 90s "Under Construction" & Browser Badges -->
+        <div class="center-text">
+          <div class="construction-box">
+            <span class="blink">🚧</span> <b>UNDER CONSTRUCTION</b> <span class="blink">🚧</span><br />
+            <small>Always adding more holiday chaos!</small>
+          </div>
+          <br />
+          <div class="netscape-badge">
+            BEST VIEWED IN<br />
+            <b>NETSCAPE NAVIGATOR 4.0</b><br />
+            800 x 600 RESOLUTION
+          </div>
+        </div>
+      </td>
+
+      <!-- MAIN CONTENT COLUMN -->
+      <td class="main-cell">
+        <!-- YOUTUBE VIDEO SECTION (HERO) -->
+        <div class="youtube-box" id="youtube-video">
+          <h2 class="section-heading">🎬 WATCH: "THE GOOSE THAT SAVED CHRISTMAS" 🎬</h2>
+          <p class="center-text">
+            <b>Merry Meow-mas!!</b> Watch the official holiday lore video on YouTube before the stream!!
+          </p>
+          <div class="tv-frame">
+            <iframe
+              class="yt-embed"
+              src="https://www.youtube.com/embed/Qo5Qn4U0fwk"
+              title="The goose that saved christmas"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="center-text" style="margin-top: 10px;">
+            <a
+              class="retro-cta cta-red"
+              href="https://www.youtube.com/watch?v=Qo5Qn4U0fwk"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              &gt;&gt; WATCH ON YOUTUBE &lt;&lt;
+            </a>
+          </div>
+        </div>
+
+        <hr class="rainbow-hr" />
+
+        <!-- BIG ACTION BUTTONS / LINKS -->
+        <h2 class="section-heading" id="links">
+          🎁 STREAM &amp; CHARITY LINKS 🎁
+        </h2>
+        <p class="intro-text">
+          <b>Merry Meow-mas!!</b> On <b>Christmas Day at 10:00 PM GMT</b>, CivilianGoose is going live on Twitch
+          to raise money for the <b>Blue Light Sports Foundation (BLS)</b>. Tune in, hang out in Discord, or chip in!
+          <i>Shala zoo!!</i>
+        </p>
+
+        <!-- STREAM SCHEDULE + CHARITY THERMOMETER -->
+        <table class="info-grid" id="stream-info" width="100%" cellpadding="10" cellspacing="6">
+          <tr valign="top">
+            <td class="info-box schedule-box" width="50%">
+              <h3>⏰ WHEN WE GO LIVE!</h3>
+              <p class="schedule-line">
+                <b>Date:</b> <span id="stream-date">Christmas Day — Dec 25</span><br />
+                <b>Time:</b> <span id="stream-time">10:00 PM GMT</span><br />
+                <b>Where:</b> <a href="https://www.twitch.tv/civiliangoose_" target="_blank" rel="noopener noreferrer">twitch.tv/civiliangoose_</a>
+              </p>
+            </td>
+            <td class="info-box goal-box" width="50%">
+              <h3>🌡️ CHARITY THERMOMETER!</h3>
+              <!-- TODO: Update raised/goal amounts in script.js (STREAM_CONFIG) -->
+              <div class="thermo-labels">
+                <span>Raised: <b id="raised-amount">$0</b></span>
+                <span>Goal: <b id="goal-amount">$500</b></span>
+              </div>
+              <div class="thermo-track" aria-label="Charity fundraising progress">
+                <div class="thermo-fill" id="thermo-fill" style="width: 12%;">
+                  <span id="thermo-pct">12%</span>
+                </div>
+              </div>
+              <div class="thermo-note">Every honk &amp; dollar counts!!</div>
+            </td>
+          </tr>
+        </table>
+
+        <table class="links-table" width="100%" cellpadding="10" cellspacing="6">
+          <tr>
+            <td class="link-card card-twitch" width="33%" align="center">
+              <div class="card-icon">📺</div>
+              <h3>TWITCH STREAM</h3>
+              <p>Watch the Christmas charity stream live &amp; chat with everyone!</p>
+              <a
+                class="retro-cta cta-purple"
+                href="https://www.twitch.tv/civiliangoose_"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                &gt;&gt; GO TO TWITCH &lt;&lt;
+              </a>
+              <div class="url-preview">twitch.tv/civiliangoose_</div>
+            </td>
+
+            <td class="link-card card-paypal" width="33%" align="center" id="donate-paypal">
+              <div class="card-icon">💝</div>
+              <h3>PAYPAL DONATIONS</h3>
+              <p>Every dollar helps support Blue Light Sports Foundation (BLS)! Thank you!!</p>
+              <a
+                class="retro-cta cta-gold"
+                href="https://streamelements.com/civiliangoose_/tip"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                &gt;&gt; DONATE HERE &lt;&lt;
+              </a>
+              <div class="url-preview">streamelements.com/civiliangoose_/tip</div>
+            </td>
+
+            <td class="link-card card-discord" width="33%" align="center">
+              <div class="card-icon">💬</div>
+              <h3>DISCORD SERVER</h3>
+              <p>Hang out before, during, and after the stream with the community!</p>
+              <a
+                class="retro-cta cta-blue"
+                href="https://discord.gg/rgDcK85wBP"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                &gt;&gt; JOIN DISCORD &lt;&lt;
+              </a>
+              <div class="url-preview">discord.gg/rgDcK85wBP</div>
+            </td>
+          </tr>
+        </table>
+
+        <hr class="rainbow-hr" />
+
+        <!-- BLUE LIGHT SPORTS FOUNDATION (BLS) CHARITY INFO -->
+        <div class="charity-box" id="about-bls">
+          <h2 class="section-heading">💙 BLUE LIGHT SPORTS FOUNDATION (BLS) 💙</h2>
+          <p>
+            <b>CivilianGoose</b> is raising money for the <b>Blue Light Sports Foundation (BLS)</b>, a UK charity
+            dedicated to supporting emergency service workers, armed forces personnel, frontline health staff,
+            and their families through adaptive and inclusive sport.
+          </p>
+          <p>
+            Those who spend their careers protecting and caring for our communities often face physical injuries,
+            ill health, or disability challenges. BLS makes sure no one gets left on the sidelines by funding
+            regional adaptive sports hubs, inclusive teams like wheelchair rugby, and supportive community spaces
+            where frontline personnel can stay active and connected.
+          </p>
+          <p>
+            Every donation, share, and bit of support in chat during <i>The Goose that Saved Christmas</i> stream
+            goes toward creating accessible sporting opportunities for the people who show up when we need them most.
+            Thank you for tuning in and helping make a difference!
+          </p>
+        </div>
+
+        <hr class="rainbow-hr" />
+
+        <!-- OFFICIAL STREAM ARTWORK -->
+        <div class="hero-frame center-text" id="stream-art">
+          <img
+            src="Assets/sleigh-with-characters.png"
+            alt="Santa Goose and the Elf Spirits with the Christmas sleigh under a starry sky"
+            class="hero-img"
+          />
+          <div class="hero-caption">
+            ★ Official Stream Artwork ★ Featuring Santa Goose, Elf Spirit, and the Sleigh! ★
+          </div>
+        </div>
+
+        <hr class="rainbow-hr" />
+
+        <!-- MEET THE CREW -->
+        <h2 class="section-heading" id="meet-the-crew">
+          🎄 MEET THE CHRISTMAS CREW 🎄
+        </h2>
+
+        <table class="crew-table" width="100%" cellpadding="10" cellspacing="6">
+          <tr valign="top">
+            <td class="crew-card" width="33%" align="center">
+              <img src="Assets/full-santa-goose.png" alt="Santa Goose" class="crew-img" />
+              <h4>Santa Goose</h4>
+              <p>
+                Head honcho of Christmas operations. Very festive. Slightly chaotic.
+                Will honk for charity donations.
+              </p>
+            </td>
+
+            <td class="crew-card" width="33%" align="center">
+              <img src="Assets/full-elf-spirit.png" alt="Elf Spirit" class="crew-img" />
+              <h4>Elf Spirit</h4>
+              <p>
+                Official sleigh-puller and holiday morale booster. Runs on pure
+                Christmas spirit (and candy canes).
+              </p>
+            </td>
+
+            <td class="crew-card" width="33%" align="center">
+              <img src="Assets/full-elf-spirit-bag.png" alt="Elf Spirit in a Bag" class="crew-img" />
+              <h4>Elf Spirit (In a Bag)</h4>
+              <p>
+                Got cozy inside the gift sack and refused to leave. Honestly,
+                it looks pretty comfortable in there.
+              </p>
+            </td>
+          </tr>
+        </table>
+
+        <hr class="rainbow-hr" />
+
+        <!-- THE LEGENDARY SLEIGH -->
+        <div class="sleigh-box" id="the-sleigh">
+          <h2 class="section-heading">🛷 OFFICIAL SLEIGH SPECS 🛷</h2>
+          <table width="100%" cellpadding="8">
+            <tr valign="middle">
+              <td width="45%" align="center">
+                <img
+                  src="Assets/stock-photo-christmas-santa-sleigh-side-view-d-rendering-isolated-on-white-background-2364409211.png"
+                  alt="Totally legitimate Santa Sleigh stock photo"
+                  class="sleigh-img"
+                />
+              </td>
+              <td>
+                <ul class="specs-list">
+                  <li><b>Model:</b> Deluxe Red &amp; Gold Sleigh 3000™</li>
+                  <li><b>Horsepower:</b> 1x Elf Spirit (plus goose honks)</li>
+                  <li><b>Watermarks:</b> 100% Authentic &amp; Uncropped</li>
+                  <li><b>Cargo:</b> Presents, snacks, and an Elf in a bag</li>
+                  <li><b>Top Speed:</b> Very fast (especially on Christmas)</li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </td>
+    </tr>
+
+    <!-- FOOTER / HIT COUNTER / WEBRING -->
+    <tr>
+      <td colspan="2" class="footer-cell center-text">
+        <div class="hit-counter-wrap">
+          YOU ARE VISITOR NUMBER:
+          <span class="hit-counter" id="hit-counter">001337</span>
+        </div>
+
+        <div class="webring-box">
+          <b>[ ~*~ CHRISTMAS CHARITY WEBRING ~*~ ]</b><br />
+          [ <a href="#top" onclick="alert('There is no previous site, only Goose!')">← Prev</a> ]
+          [ <a href="https://www.twitch.tv/civiliangoose_" target="_blank" rel="noopener noreferrer">Twitch</a> ]
+          [ <a href="https://discord.gg/rgDcK85wBP" target="_blank" rel="noopener noreferrer">Discord</a> ]
+          [ <a href="#top" onclick="alert('HONK! You found the secret goose alert!')">Random</a> ]
+          [ <a href="#top" onclick="alert('Next stop: North Pole (404)!')">Next →</a> ]
+        </div>
+
+        <p class="footer-credits">
+          <b>Merry Meow-mas &amp; Shala zoo!!</b> (Hope to see you there at 10:00 PM GMT!)<br />
+          Made with ♥ &amp; 1998 GeoCities Energy for CivilianGoose's Blue Light Sports Foundation Charity Stream.<br />
+          <small>No elves were harmed in the making of this webpage (one is just chilling in a bag).</small>
+        </p>
+      </td>
+    </tr>
+  </table>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
