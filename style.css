@@ -784,6 +784,93 @@ a:hover {
   100% { transform: translate(var(--dx, 40px), var(--dy, -40px)) scale(1.3); opacity: 0; }
 }
 
+.shiver {
+  animation: cat-shiver 0.14s infinite alternate;
+}
+
+@keyframes cat-shiver {
+  from { transform: translateX(-2px) rotate(-1deg); }
+  to { transform: translateX(2px) rotate(1deg); }
+}
+
+.hit-counter {
+  cursor: pointer;
+}
+
+.hit-counter.leet-active {
+  color: #00ff00;
+  box-shadow: 0 0 12px #00ff00;
+  border-color: #00ff00;
+}
+
+.leet-peek {
+  position: fixed;
+  right: 18px;
+  bottom: -220px;
+  width: 150px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10002;
+  transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.leet-peek.show {
+  bottom: 0;
+}
+
+.leet-peek img {
+  width: 120px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(3px 3px 0px #000000);
+}
+
+.leet-tag {
+  display: inline-block;
+  background: #000000;
+  color: #00ff00;
+  border: 2px solid #00ff00;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 2px 8px;
+  margin-bottom: -8px;
+  box-shadow: 3px 3px 0px #ff00ff;
+}
+
+.candy-slot {
+  margin-top: 8px;
+  padding: 8px;
+  background: #220000;
+  border: 3px ridge #ffd700;
+  text-align: center;
+}
+
+.candy-slot-label {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  color: #ffd700;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.sleigh-licensed {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: #ffd700;
+  color: #000000;
+  border: 2px outset #ffffff;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 11px;
+  padding: 3px 6px;
+  transform: rotate(-4deg);
+  pointer-events: none;
+  box-shadow: 2px 2px 0px #000000;
+}
+
 /* Responsive fallback for phones while keeping the 90s look on desktop */
 @media (max-width: 740px) {
 

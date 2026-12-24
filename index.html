@@ -107,8 +107,8 @@
         <div class="win95-panel center-text">
           <div class="win95-titlebar">🐱 HOST</div>
           <div class="win95-body">
-            <img src="Assets/full-santa-goose.png" alt="Santa Cat" class="mascot-img bounce-hover" />
-            <p class="comic-caption">
+            <img id="sidebar-mascot" src="Assets/full-santa-goose.png" alt="Santa Cat" class="mascot-img bounce-hover" />
+            <p class="comic-caption" id="sidebar-caption">
               <b>Santa Cat</b><br />
               <i>"MEOW! Thanks for stopping by!"</i>
             </p>
@@ -339,6 +339,12 @@
                     src="Assets/stock-photo-christmas-santa-sleigh-side-view-d-rendering-isolated-on-white-background-2364409211.png"
                     alt="Totally legitimate Santa Sleigh stock photo" class="sleigh-img" />
                 </div>
+                <div class="candy-slot" id="candy-slot" hidden>
+                  <div class="candy-slot-label">[ ▭ CANDY CANE SLOT ▭ ]</div>
+                  <button id="insert-candy-btn" class="win95-btn" type="button">
+                    🍬 INSERT CANDY CANE (<span id="candy-count">0</span> / 47)
+                  </button>
+                </div>
               </td>
               <td>
                 <ul class="specs-list">
@@ -360,7 +366,7 @@
       <td colspan="2" class="footer-cell center-text">
         <div class="hit-counter-wrap">
           YOU ARE VISITOR NUMBER:
-          <span class="hit-counter" id="hit-counter">001337</span>
+          <span class="hit-counter" id="hit-counter" title="Click for 1337 mode!">001337</span>
         </div>
 
         <div class="webring-box">

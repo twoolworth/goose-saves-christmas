@@ -1,4 +1,7 @@
 // Classic 90s GeoCities interactive extras (snow, honk counter, guestbook, chiptune Jingle Bells)
+import santaCatUrl from "./Assets/full-santa-goose.png";
+import shavedCatUrl from "./Assets/shaved-cat.png";
+import elfSpiritUrl from "./Assets/full-elf-spirit.png";
 
 // Easy-to-edit stream & fundraiser settings!
 const STREAM_CONFIG = {
@@ -52,10 +55,28 @@ const STREAM_CONFIG = {
   }
 
   spawnSnow();
+  const sidebarMascot = document.getElementById("sidebar-mascot");
+  const sidebarCaption = document.getElementById("sidebar-caption");
+
   snowToggle.addEventListener("click", () => {
     snowEnabled = !snowEnabled;
     snowToggle.textContent = snowEnabled ? "❄ SNOW: ON" : "❄ SNOW: OFF";
     spawnSnow();
+
+    if (sidebarMascot && sidebarCaption) {
+      if (!snowEnabled) {
+        sidebarMascot.src = shavedCatUrl;
+        sidebarMascot.alt = "Shaved Santa Cat";
+        sidebarMascot.classList.add("shiver");
+        sidebarCaption.innerHTML = '<b>Shaved Santa Cat</b><br /><i>"Brrr!! Too warm without snow?!"</i>';
+        showToast("🪒 TOO WARM WITHOUT SNOW!! Santa Cat got a summer shave!!");
+      } else {
+        sidebarMascot.src = santaCatUrl;
+        sidebarMascot.alt = "Santa Cat";
+        sidebarMascot.classList.remove("shiver");
+        sidebarCaption.innerHTML = '<b>Santa Cat</b><br /><i>"MEOW! Thanks for stopping by!"</i>';
+      }
+    }
   });
 
   // --- 2. Honk Button (with Web Audio goose honk!) ---
@@ -199,9 +220,59 @@ const STREAM_CONFIG = {
 
   // --- 4. Retro Hit Counter ---
   const hitCounterEl = document.getElementById("hit-counter");
-  let hits = Number(localStorage.getItem("goose_hits") || "1337") + 1;
+  let hits = Number(localStorage.getItem("goose_hits") || "1336") + 1;
   localStorage.setItem("goose_hits", String(hits));
   hitCounterEl.textContent = String(hits).padStart(6, "0");
+
+  function playLeetChime() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
+    const notes = [523, 659, 784, 1046];
+    notes.forEach((freq, idx) => {
+      const start = ctx.currentTime + idx * 0.07;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.07, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.1);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.11);
+    });
+  }
+
+  function triggerLeetPeek() {
+    const existing = document.querySelector(".leet-peek");
+    if (existing) existing.remove();
+
+    const peek = document.createElement("div");
+    peek.className = "leet-peek";
+    peek.innerHTML = `<span class="leet-tag">L33T!!</span><img src="${elfSpiritUrl}" alt="1337 Elf Spirit" />`;
+    document.body.appendChild(peek);
+    requestAnimationFrame(() => peek.classList.add("show"));
+
+    hitCounterEl.textContent = "001337";
+    hitCounterEl.classList.add("leet-active");
+    playLeetChime();
+    showToast("😎 1337 H4X0R MODE!! ELITE VISITOR #001337 DETECTED!!");
+
+    setTimeout(() => peek.classList.remove("show"), 2000);
+    setTimeout(() => {
+      peek.remove();
+      hitCounterEl.classList.remove("leet-active");
+      hitCounterEl.textContent = String(hits).padStart(6, "0");
+    }, 2400);
+  }
+
+  if (hitCounterEl) {
+    hitCounterEl.addEventListener("click", triggerLeetPeek);
+    if (hits === 1337) {
+      triggerLeetPeek();
+    }
+  }
 
   // --- 5. Easter Eggs!! ---
   function showToast(text) {
@@ -210,8 +281,11 @@ const STREAM_CONFIG = {
     const toast = document.createElement("div");
     toast.className = "secret-toast";
     toast.textContent = text;
+    toast.title = "Click to dismiss";
+    toast.style.cursor = "pointer";
+    toast.addEventListener("click", () => toast.remove());
     document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 4000);
+    setTimeout(() => toast.remove(), 8000);
   }
 
   function spawnEmojiRain() {
@@ -394,17 +468,74 @@ const STREAM_CONFIG = {
     }
   });
 
-  // Easter Egg D: Watermarked Sleigh ("License Expired")
+  // Easter Egg D: Watermarked Sleigh ("License Expired") + 47 Candy Cane Slot
   const sleighWrap = document.getElementById("sleigh-wrap");
+  const candySlot = document.getElementById("candy-slot");
+  const insertCandyBtn = document.getElementById("insert-candy-btn");
+  const candyCountEl = document.getElementById("candy-count");
+  let candyCanes = 0;
+  let sleighLicensed = false;
+
+  function playCandyClink() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(1180, now);
+    osc.frequency.setValueAtTime(1560, now + 0.045);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.13);
+  }
+
   if (sleighWrap) {
     sleighWrap.addEventListener("click", () => {
+      if (sleighLicensed) {
+        showToast("✓ Already 100% TOTALLY LICENSED™ by Santa! (Watermarks are purely decorative.)");
+        return;
+      }
       if (!sleighWrap.querySelector(".sleigh-watermark")) {
         const mark = document.createElement("div");
         mark.className = "sleigh-watermark";
         mark.textContent = "PREVIEW — INSERT 47 CANDY CANES";
         sleighWrap.appendChild(mark);
       }
-      showToast("⚠️ STOCK PHOTO LICENSE EXPIRED: Insert 47 candy canes to remove watermarks!");
+      if (candySlot) candySlot.hidden = false;
+      showToast("⚠️ STOCK PHOTO LICENSE EXPIRED: Use the Candy Cane Slot below to insert 47 candy canes!");
+    });
+  }
+
+  if (insertCandyBtn && candyCountEl) {
+    insertCandyBtn.addEventListener("click", () => {
+      if (sleighLicensed) return;
+      candyCanes += 1;
+      candyCountEl.textContent = candyCanes;
+      playCandyClink();
+
+      if (candyCanes === 10 || candyCanes === 20 || candyCanes === 30 || candyCanes === 40) {
+        showToast(`🍬 *crunch* ${candyCanes}/47 candy canes shoved into the floppy drive...`);
+      } else if (candyCanes >= 47) {
+        sleighLicensed = true;
+        const mark = sleighWrap && sleighWrap.querySelector(".sleigh-watermark");
+        if (mark) mark.remove();
+        if (sleighWrap) {
+          const stamp = document.createElement("div");
+          stamp.className = "sleigh-licensed";
+          stamp.textContent = "✓ 100% LICENSED BY SANTA™";
+          sleighWrap.appendChild(stamp);
+        }
+        insertCandyBtn.textContent = "✓ 47 / 47 PAID IN FULL!";
+        insertCandyBtn.disabled = true;
+        playLeetChime();
+        spawnEmojiRain();
+        showToast("🎉 47 CANDY CANES ACCEPTED!! Stock photo is now 100% TOTALLY LICENSED™!!");
+      }
     });
   }
 
@@ -427,7 +558,24 @@ const STREAM_CONFIG = {
     constructionBox.addEventListener("click", () => {
       document.body.classList.toggle("chaos-mode");
       triggerHammerHit();
-      showToast("🚧 HAMMERING CODE... Added 14 more <blink> tags!!");
+
+      const candidates = Array.from(
+        document.querySelectorAll(".page-frame button, .page-frame a, .page-frame img, .page-frame h2, .page-frame h3, .page-frame h4, .page-frame p, .page-frame li, .page-frame .retro-badge")
+      ).filter((el) => !el.classList.contains("blink") && !constructionBox.contains(el));
+
+      for (let i = candidates.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+      }
+
+      const picked = candidates.slice(0, 14);
+      picked.forEach((el) => el.classList.add("blink"));
+
+      showToast(
+        picked.length > 0
+          ? `🚧 HAMMERING CODE... Added ${picked.length} more <blink> tags!!`
+          : "🚧 EVERYTHING IS ALREADY BLINKING!! MAXIMUM 1998 ACHIEVED!!"
+      );
     });
   }
 })();
